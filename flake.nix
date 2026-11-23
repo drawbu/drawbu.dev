@@ -16,10 +16,7 @@
 
         devShells.default = pkgs.mkShell {
           inputsFrom = builtins.attrValues packages;
-          packages = with pkgs; [
-            nodejs-slim_latest
-            corepack_latest
-          ];
+          packages = [ pkgs.pnpm ];
         };
 
         packages = { };
