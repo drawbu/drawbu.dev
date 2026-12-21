@@ -1,13 +1,15 @@
 ---
+import { createHash } from "node:crypto";
 import { getCollection, render } from "astro:content";
 import GitCommit from "~/components/GitChange.astro";
 import type { Commit } from "~/components/GitChange.astro";
 
-type Object = Pick<Commit, "change_id" | "colored" | "current" | "bookmark"> & {
+type Entry = Pick<Commit, "colored" | "current" | "bookmark" | "open"> & {
+    change_id: string;
     content_id: string;
 };
 
-const history_commits: Object[] = [
+const history_commits: Entry[] = [
     {
         change_id: "jobeuqvr",
         colored: 3,
@@ -22,31 +24,38 @@ const history_commits: Object[] = [
     { change_id: "unispnru", colored: 3, content_id: "universite_bdx" },
 ];
 
-const history_content = (await getCollection("history")).sort((a, b) =>
-    a.id.localeCompare(b.id),
-);
+const sha1 = (s: string) => createHash("sha1").update(s).digest("hex");
+// jj spells change ids in "reverse hex": 0-f as z-k.
+const reverseHex = (hex: string) =>
+    [...hex].map((c) => String.fromCharCode(122 - parseInt(c, 16))).join("");
+
+const history_content = await getCollection("history");
 
 const merged = history_commits.map((raw) => {
     const item = history_content.find((h) => h.id === raw.content_id)!;
-    return { ...raw, ...item.data, item };
+    const body = item.body?.trim() ?? "";
+    return {
+        ...raw,
+        ...item.data,
+        item,
+        change_id: raw.change_id + reverseHex(sha1(raw.change_id)).slice(0, 24),
+        commit_id: sha1(body),
+        path: item.filePath ?? `${raw.content_id}.md`,
+        lines: body.split("\n").length,
+    };
 });
 ---
 
-<ol class="font-mono">
+<div>
     {
         merged.map(async (entry) => {
             const { Content } = await render(entry.item);
             return (
-                <li>
-                    <GitCommit {...entry}>
-                        <Content />
-                    </GitCommit>
-                </li>
+                <GitCommit {...entry}>
+                    <Content />
+                </GitCommit>
             );
         })
     }
-    <li class="select-none">~</li>
-</ol>
-<p class="text-base text-zinc-400 dark:text-zinc-500">
-    <em>hint: click on each commit</em>
-</p>
+</div>
+<p class="text-dim"># click a commit to open it</p>

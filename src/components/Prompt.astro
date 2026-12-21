@@ -1,0 +1,12 @@
+---
+type Props = { command: string; path?: string };
+
+const { command, path = "~" } = Astro.props;
+---
+
+<p>
+    <span class="text-head">clement@nixos</span>
+    <span class="text-link">{path}</span>
+    <span class="text-dim">$</span>
+    <span class="text-bright">{command}</span>
+</p>

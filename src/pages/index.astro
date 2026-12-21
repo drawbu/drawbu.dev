@@ -1,108 +1,109 @@
 ---
 import Layout from "~/layouts/Layout.astro";
 import GitHistory from "~/components/GitHistory.astro";
+import Prompt from "~/components/Prompt.astro";
+
+const projects = [
+    {
+        name: "raytracer",
+        lang: "C++",
+        href: "https://github.com/drawpitech/raytracer",
+        desc: "3D renderer",
+    },
+    {
+        name: "ftp",
+        lang: "C",
+        href: "https://github.com/drawpitech/myftp",
+        desc: "FTP server, following RFC 959",
+    },
+    {
+        name: "nm-objdump",
+        lang: "C",
+        href: "https://github.com/drawpitech/nm-objdump",
+        desc: "nm and objdump, reimplemented",
+    },
+    {
+        name: "strace",
+        lang: "C",
+        href: "https://github.com/drawbu/strace",
+        desc: "strace, reimplemented",
+    },
+    {
+        name: "waffle",
+        lang: "C",
+        href: "https://github.com/drawbu/waffle",
+        desc: "half-baked X11 window manager",
+    },
+    {
+        name: "drawbot",
+        lang: "Py",
+        href: "https://github.com/drawbu/drawbot",
+        desc: "messaging bot for PRONOTE",
+    },
+    {
+        name: "drawbu.dev",
+        lang: "Astro",
+        href: "https://github.com/drawbu/drawbu.dev",
+        desc: "this website",
+    },
+];
+
+const friends = ["baptiste.lol", "patate.dev", "jakumule.cc", "dawoox.dev"];
 ---
 
 <Layout>
-    <div class="flex flex-col gap-4">
-        <h1>Clément (drawbu)</h1>
-        <span class="text-xl">Student Software Engineer</span>
-        <p>
-            Pationate about computer science and programming. Your average Linux
-            user (NixOS btw). Low level programming enthusiast.
-        </p>
-        <GitHistory />
-        <div id="projects" class="flex flex-col gap-2">
-            <h2>Cool projects</h2>
-            <ul class="flex flex-col list-disc">
-                <li>
-                    <a
-                        href="https://github.com/drawpitech/raytracer"
-                        target="_blank"
-                        rel="noopener">raytracer</a
-                    >: 3D renderer written in C++
-                </li>
-                <li>
-                    <a
-                        href="https://github.com/drawpitech/myftp"
-                        target="_blank"
-                        rel="noopener">ftp</a
-                    >: FTP server written in C (following RFC 959)
-                </li>
-                <li>
-                    <a
-                        href="https://githuv.com/drawpitech/nm-objdump"
-                        target="_blank"
-                        rel="noopener">nm-objdump</a
-                    >: nm and objdump implementation in C
-                </li>
-                <li>
-                    <a
-                        href="https://github.com/drawbu/strace"
-                        target="_blank"
-                        rel="noopener">strace</a
-                    >: strace implementation in C
-                </li>
-                <li>
-                    <a
-                        href="https://github.com/drawbu/drawbu.dev"
-                        target="_blank"
-                        rel="noopener">this website</a
-                    >: My personal website written in Go
-                </li>
-                <li>
-                    <a
-                        href="https://github.com/drawbu/waffle"
-                        target="_blank"
-                        rel="noopener">waffle wm</a
-                    >: half-baked window manager written in C for X11
-                </li>
-                <li>
-                    <a
-                        href="https://github.com/drawbu/drawbot"
-                        target="_blank"
-                        rel="noopener">drawbot</a
-                    >: messaging bot written in Python for PRONOTE (check out <a
-                        href="https://youtu.be/ujC3KY-P4XU?t=44"
-                        target="_blank"
-                        rel="noopener">this vid</a
-                    >)
-                </li>
-            </ul>
+    <div class="flex flex-col gap-10">
+        <section class="flex flex-col gap-3">
+            <Prompt command="whoami" />
+            <h1>Clément <span class="text-change">(drawbu)</span></h1>
             <p>
-                Some these projects are part of my studies. You can check out my
-                peronnal projects
-                <a
+                Passionate about computer science and programming.<br />
+                Low-level programming enthusiast, your average Linux enjoyer.
+            </p>
+        </section>
+        <section class="flex flex-col gap-3">
+            <Prompt command="jj log" />
+            <GitHistory />
+        </section>
+        <section class="flex flex-col gap-3">
+            <Prompt command="ls -l ~/projects" />
+            <div
+                class="grid grid-cols-[5ch_1fr] gap-x-[2ch] sm:grid-cols-[10ch_5ch_1fr]"
+            >
+                {
+                    projects.map((p) => (
+                        <>
+                            <span class="text-dim max-sm:hidden">
+                                drwxr-xr-x
+                            </span>
+                            <span class="text-dim">{p.lang}</span>
+                            <span>
+                                <a href={p.href} target="_blank" rel="noopener"
+                                    >{p.name}/</a
+                                >{" "}
+                                <span class="text-dim">{p.desc}</span>
+                            </span>
+                        </>
+                    ))
+                }
+            </div>
+            <p class="text-dim">
+                # more: <a
                     href="https://github.com/drawbu"
                     target="_blank"
-                    rel="noopener">here</a
-                >, and my school projects
-                <a
+                    rel="noopener">github.com/drawbu</a
+                > (personal), <a
                     href="https://github.com/drawpitech"
                     target="_blank"
-                    rel="noopener">here</a
-                >.
+                    rel="noopener">github.com/drawpitech</a
+                > (school)
             </p>
-        </div>
-        <div id="contact">
-            <h2>Quick Links</h2>
-            <ul class="list-disc">
-                <li><a href="mailto:hello@drawbu.dev">Mail</a></li>
-                <li>
-                    <a
-                        href="https://github.com/drawbu"
-                        target="_blank"
-                        rel="noopener">GitHub</a
-                    >
-                </li>
-                <li>
-                    <a
-                        href="https://bsky.app/profile/drawbu.dev"
-                        target="_blank"
-                        rel="noopener">Bluesky</a
-                    >
-                </li>
-            </ul>
-        </div>
+        </section>
+        <section class="flex flex-col gap-3">
+            <Prompt command="cat ~/friends" />
+            <p class="flex flex-wrap gap-x-[3ch]">
+                {friends.map((f) => <a href={`https://${f}`}>{f}</a>)}
+            </p>
+        </section>
     </div>
 </Layout>
