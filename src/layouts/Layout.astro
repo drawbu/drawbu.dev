@@ -36,11 +36,11 @@ const rev = import.meta.env.GIT_REV;
         />
     </head>
     <body
-        class="mx-auto max-w-xl lg:max-w-4xl text-lg flex flex-col gap-8 py-4 px-4 min-h-dvh dark:bg-zinc-900 dark:text-zinc-400"
+        class="mx-auto max-w-[88ch] leading-[26px] flex flex-col gap-10 pt-6 pb-10 px-6 min-h-dvh bg-ground text-ink"
         hx-ext="preload"
         hx-boost="true"
     >
-        <header class="flex flex-wrap gap-2" preload="mouseover">
+        <header class="flex flex-wrap gap-x-[2ch]" preload="mouseover">
             <a href="/">~</a>
             <a href="/blog">blog</a>
             <a href="/contact">contact</a>
@@ -49,7 +49,7 @@ const rev = import.meta.env.GIT_REV;
                 >github</a
             >
             <a
-                href="https://linkedin.com/in/clément-boillot"
+                href="https://linkedin.com/in/clement-boillot"
                 target="_blank"
                 rel="noopener">linkedin</a
             >
@@ -57,7 +57,7 @@ const rev = import.meta.env.GIT_REV;
         <main class="flex-1">
             <slot />
         </main>
-        <footer class="mb-8">
+        <footer class="border-t border-rule pt-4 text-sm leading-[22px] text-dim">
             <div class="mb-2">
                 <p>Check out my friends!</p>
                 <ul
@@ -75,14 +75,10 @@ const rev = import.meta.env.GIT_REV;
                     href="https://github.com/drawbu"
                     target="_blank"
                     rel="noopener">drawbu (Clément Boillot)</a
-                >. Any and all opinions listed here are my own and not
-                representative of any of my employers, past, future, and/or
-                present.
+                >. Opinions are my own.
             </p>
             <p>
-                Served by me using Nix and Docker.
-                <br />
-                Build rev:
+                Served by me using Nix and Docker. Build rev:
                 <a
                     target="_blank"
                     rel="noopener"

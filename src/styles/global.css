@@ -6,25 +6,59 @@
     --font-mono: var(--font-iosevka);
     --font-sans: var(--font-iosevka);
     --font-serif: var(--font-iosevka);
+
+    /* Light by default; the dark values below follow the system setting. */
+    --color-ground: #ffffff;
+    --color-surface: #f4f4f5;
+    --color-rule: #e4e4e7;
+    --color-ink: #27272a;
+    --color-bright: #000000;
+    --color-dim: #71717a;
+    --color-link: #2563eb;
+    /* jj log colours */
+    --color-change: #db2777;
+    --color-author: #b45309;
+    --color-date: #0f766e;
+    --color-head: #16a34a;
+    --color-add: #15803d;
+    --color-del: #dc2626;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-ground: #0d0d0f;
+        --color-surface: #16161a;
+        --color-rule: #2a2a31;
+        --color-ink: #d6d6d6;
+        --color-bright: #ffffff;
+        --color-dim: #7c7c85;
+        --color-link: #60a5fa;
+        --color-change: #f472b6;
+        --color-author: #facc15;
+        --color-date: #5eead4;
+        --color-head: #a3e635;
+        --color-add: #4ade80;
+        --color-del: #f87171;
+    }
 }
 
 a {
-    @apply text-blue-500 dark:text-blue-400 underline;
+    @apply text-link underline decoration-rule underline-offset-3 hover:decoration-link;
 }
 
 h1 {
-    @apply text-3xl font-extrabold;
+    @apply text-3xl font-extrabold text-bright;
 }
 
 h2 {
-    @apply text-2xl font-bold;
+    @apply text-2xl font-bold text-bright;
 }
 
 h3,
 h4,
 h5,
 h6 {
-    @apply text-xl font-bold;
+    @apply text-xl font-bold text-bright;
 }
 
 ul {
@@ -36,9 +70,9 @@ ul {
 }
 
 #article p > code {
-    @apply bg-gray-200 px-1 dark:bg-zinc-700 rounded;
+    @apply bg-surface px-1 rounded;
 }
 
 #article blockquote > p {
-    @apply ml-4 flex flex-col text-zinc-100;
+    @apply ml-4 flex flex-col text-bright;
 }

@@ -19,7 +19,7 @@ const { Content } = await render(post);
 <Layout>
     <div class="flex flex-col gap-4">
         <h1>{post.data.title}</h1>
-        <span class="text-gray-500">
+        <span class="text-dim">
             Written the
             <FormattedDate date={post.data.date} /> by {post.data.author.name}
         </span>
