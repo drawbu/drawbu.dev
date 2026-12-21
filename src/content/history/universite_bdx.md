@@ -1,5 +1,5 @@
 ---
-message: "cs: joined the Univesité de Bordeaux"
+message: "cs: joined the Université de Bordeaux"
 date: 2022-09-01
 ---
 

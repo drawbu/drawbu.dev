@@ -4,7 +4,7 @@ date: 2023-08-02
 uri: install-nixos-contabo-vps
 author:
   name: drawbu
-  email: contact@drawbu.dev
+  email: hello@drawbu.dev
 description: Step by step installation of NixOS on a contabo server. This is mainly a guide for myself
 ---
 

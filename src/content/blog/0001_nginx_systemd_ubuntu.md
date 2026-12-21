@@ -4,7 +4,7 @@ date: 2023-05-02
 uri: server-block-nginx-systemd-ubuntu-https
 author:
   name: drawbu
-  email: contact@drawbu.dev
+  email: hello@drawbu.dev
 description: How I used nginx and systemd on a single VPS to host a ton of different websites
 ---
 
