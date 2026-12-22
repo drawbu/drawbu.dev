@@ -1,54 +1,65 @@
 ---
 import Layout from "~/layouts/Layout.astro";
+import Mode from "~/components/Mode.astro";
+import Prompt from "~/components/Prompt.astro";
+
+const links = [
+    { name: "github", url: "github.com/drawbu", color: "text-bright" },
+    {
+        name: "bluesky",
+        url: "bsky.app/profile/drawbu.dev",
+        color: "text-bluesky",
+    },
+    {
+        name: "fediverse",
+        url: "social.treehouse.systems/@drawbu",
+        color: "text-mastodon",
+    },
+    { name: "x", url: "x.com/@drawbu", color: "text-bright" },
+] as const;
 ---
 
 <Layout>
-    <div class="flex flex-col gap-4">
-        <h2>Contact</h2>
-        <div class="gap-4 grid lg:grid-cols-2">
-            <div class="flex flex-col gap-2">
-                <h3>Email:</h3>
-                <a href="mailto:hello@drawbu.dev">hello@drawbu.dev</a>
-                <p>Other useful links:</p>
-                <ul class="list-disc">
-                    <li>
-                        <a
-                            href="https://github.com/drawbu"
-                            target="_blank"
-                            rel="noopener">GitHub</a
-                        >
-                    </li>
-                    <li>
-                        <a
-                            href="https://bsky.app/profile/drawbu.dev"
-                            target="_blank"
-                            rel="noopener">Bluesky</a
-                        >
-                    </li>
-                    <li>
-                        <a
-                            href="https://social.treehouse.systems/@drawbu"
-                            target="_blank"
-                            rel="noopener">Fediverse</a
-                        >
-                    </li>
-                    <li>
-                        <a
-                            href="https://x.com/@drawbu"
-                            target="_blank"
-                            rel="noopener">X</a
-                        >
-                    </li>
-                </ul>
+    <div class="flex flex-col gap-10">
+        <section class="flex flex-col gap-3">
+            <Prompt command="finger drawbu" />
+            <h1>Contact</h1>
+            <dl class="grid grid-cols-[7ch_1fr] gap-x-[2ch]">
+                <dt class="text-dim">email</dt>
+                <dd><a href="mailto:hello@drawbu.dev">hello@drawbu.dev</a></dd>
+                <dt class="text-dim">discord</dt>
+                <dd>drawbu</dd>
+            </dl>
+        </section>
+        <section class="flex flex-col gap-3">
+            <Prompt command="ls -l ~/links" />
+            <div
+                class="grid grid-cols-[9ch_1fr] gap-x-[2ch] sm:grid-cols-[10ch_9ch_1fr]"
+            >
+                {
+                    links.map(({ name, url, color }) => (
+                        <>
+                            <Mode mode="lrwxrwxrwx" color={color} />
+                            <span>{name}</span>
+                            <span class="flex gap-x-[1ch]">
+                                <span class="shrink-0 whitespace-nowrap text-dim">
+                                    {"->"}
+                                </span>
+                                <a
+                                    href={`https://${url}`}
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="min-w-0 wrap-anywhere"
+                                >
+                                    {url.split("/").map((part, i) => (
+                                        <>{i > 0 && <>/<wbr /></>}{part}</>
+                                    ))}
+                                </a>
+                            </span>
+                        </>
+                    ))
+                }
             </div>
-            <div>
-                <h3>Discord:</h3>
-                <p>
-                    I'm available most of the time on Discord, just send me a
-                    message and I'll answer as soon as possible.
-                </p>
-                <code class="bg-surface p-1 rounded">drawbu</code>
-            </div>
-        </div>
+        </section>
     </div>
 </Layout>

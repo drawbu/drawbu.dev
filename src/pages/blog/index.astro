@@ -1,32 +1,42 @@
 ---
 import { getCollection } from "astro:content";
-import FormattedDate from "~/components/FormattedDate.astro";
 import Layout from "~/layouts/Layout.astro";
+import Mode from "~/components/Mode.astro";
+import Prompt from "~/components/Prompt.astro";
 
-const posts = (await getCollection("blog")).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const posts = (await getCollection("blog"))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .map(({ id, data }) => ({
+        id,
+        title: data.title,
+        date: data.date.toISOString().substring(0, 10),
+    }));
 ---
 
 <Layout>
-    <div class="flex flex-col gap-4">
-        <h2>Blog</h2>
-        <ul preload="mouseover">
+    <div class="flex flex-col gap-3">
+        <Prompt command="ls -lt ~/blog" />
+        <h1>Blog</h1>
+        <div
+            class="grid grid-cols-[10ch_1fr] gap-x-[2ch] sm:grid-cols-[10ch_10ch_1fr]"
+            preload="mouseover"
+        >
             {
-                posts.map((post) => (
-                    <li>
-                        <span class="mr-2">
-                            <FormattedDate date={post.data.date} />
+                posts.map(({ id, title, date }) => (
+                    <>
+                        <Mode mode="-rw-r--r--" />
+                        <time datetime={date} class="text-date">
+                            {date}
+                        </time>
+                        <span>
+                            <a href={`/blog/${id}`}>{title}</a>
                         </span>
-                        <a href={`/blog/${post.id}`}>{post.data.title}</a>
-                    </li>
+                    </>
                 ))
             }
-        </ul>
-        <ul class="flex flex-row gap-4 list-disc list-inside!">
-            <li class="list-none">
-                <a href="/blog/rss.xml" hx-boost="false">RSS Feed</a>
-            </li>
-        </ul>
+        </div>
+        <p class="text-dim">
+            # subscribe: <a href="/blog/rss.xml" hx-boost="false">rss.xml</a>
+        </p>
     </div>
 </Layout>
