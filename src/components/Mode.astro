@@ -1,0 +1,21 @@
+---
+// File mode as printed by `ls -l`, its type and `x` bits tinted with `color`.
+type Props = {
+    mode: `${"-" | "d" | "l"}${string}`;
+    color?: `text-${string}`;
+};
+
+const { mode, color } = Astro.props;
+---
+
+<span aria-hidden="true" class="whitespace-nowrap text-dim max-sm:hidden">
+    {
+        [...mode].map((c, i) =>
+            color && "dlx".includes(c) ? (
+                <span class:list={[color, i < 4 && "font-bold"]}>{c}</span>
+            ) : (
+                c
+            ),
+        )
+    }
+</span>

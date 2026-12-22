@@ -22,6 +22,14 @@
     --color-head: #16a34a;
     --color-add: #15803d;
     --color-del: #dc2626;
+    /* file mode tints */
+    --color-rust: #c2410c;
+    --color-cpp: #00599c;
+    --color-c: #4f5bd5;
+    --color-python: #a16207;
+    --color-astro: #9333ea;
+    --color-bluesky: #0069d6;
+    --color-mastodon: #5b4be0;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,6 +47,13 @@
         --color-head: #a3e635;
         --color-add: #4ade80;
         --color-del: #f87171;
+        --color-rust: #fb923c;
+        --color-cpp: #38bdf8;
+        --color-c: #8b9cf9;
+        --color-python: #eab308;
+        --color-astro: #c084fc;
+        --color-bluesky: #4da3ff;
+        --color-mastodon: #a79bff;
     }
 }
 

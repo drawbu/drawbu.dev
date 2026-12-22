@@ -1,9 +1,25 @@
 ---
 import Layout from "~/layouts/Layout.astro";
 import GitHistory from "~/components/GitHistory.astro";
+import Mode from "~/components/Mode.astro";
 import Prompt from "~/components/Prompt.astro";
 
-const projects = [
+const langs = {
+    Rust: "text-rust",
+    "C++": "text-cpp",
+    C: "text-c",
+    Py: "text-python",
+    Astro: "text-astro",
+} as const;
+
+type Project = {
+    name: string;
+    lang: keyof typeof langs;
+    href: string;
+    desc: string;
+};
+
+const projects: Project[] = [
     {
         name: "reflog.sh",
         lang: "Rust",
@@ -85,9 +101,7 @@ const friends = ["baptiste.lol", "patate.dev", "jakumule.cc", "dawoox.dev"];
                 {
                     projects.map((p) => (
                         <>
-                            <span class="text-dim max-sm:hidden">
-                                drwxr-xr-x
-                            </span>
+                            <Mode mode="drwxr-xr-x" color={langs[p.lang]} />
                             <span class="text-dim">{p.lang}</span>
                             <span>
                                 <a href={p.href} target="_blank" rel="noopener"
