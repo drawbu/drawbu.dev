@@ -31,14 +31,14 @@ const short = change_id.substring(0, 8);
 
 <details open={open}>
     <summary
-        class="-mx-[1ch] cursor-pointer list-none px-[1ch] hover:bg-surface in-open:bg-surface"
+        class="scroll -mx-[1ch] cursor-pointer list-none px-[1ch] hover:bg-surface in-open:bg-surface"
     >
-        <div class="flex flex-wrap gap-x-[1ch]">
+        <div class="flex gap-x-[1ch]">
             {
                 current ? (
-                    <span class="w-[2ch] font-bold text-head select-none">@</span>
+                    <span class="w-[2ch] shrink-0 font-bold text-head select-none">@</span>
                 ) : (
-                    <span class="w-[2ch] text-dim select-none">○</span>
+                    <span class="w-[2ch] shrink-0 text-dim select-none">○</span>
                 )
             }
             <span class="text-dim">
@@ -66,29 +66,31 @@ const short = change_id.substring(0, 8);
         </div>
     </summary>
     <div class="ml-[0.5ch] border-l border-dim pt-2 pb-4 pl-[2.5ch]">
-        <p class="break-all">
-            <span class="text-dim">Commit ID:</span>
-            <span class="text-link">{commit_id}</span>
-        </p>
-        <p class="break-all">
-            <span class="text-dim">Change ID:</span>
-            <span class="text-change">{change_id}</span>
-        </p>
-        <p>
-            <span class="text-dim">Author&nbsp;&nbsp;&nbsp;:</span>
-            <span class="text-author">Clément &lt;hello@drawbu.dev&gt;</span>
-            {
-                date && (
-                    <span class="text-date">
-                        ({date.toISOString().substring(0, 10)})
-                    </span>
-                )
-            }
-        </p>
+        <div class="scroll">
+            <p>
+                <span class="text-dim">Commit ID:</span>
+                <span class="text-link">{commit_id}</span>
+            </p>
+            <p>
+                <span class="text-dim">Change ID:</span>
+                <span class="text-change">{change_id}</span>
+            </p>
+            <p>
+                <span class="text-dim">Author&nbsp;&nbsp;&nbsp;:</span>
+                <span class="text-author">Clément &lt;hello@drawbu.dev&gt;</span>
+                {
+                    date && (
+                        <span class="text-date">
+                            ({date.toISOString().substring(0, 10)})
+                        </span>
+                    )
+                }
+            </p>
+        </div>
         <div class="commit-body flex flex-col gap-2 py-4 pl-[4ch] text-bright">
             <slot />
         </div>
-        <p class="break-all">
+        <p class="scroll">
             {path} <span class="text-dim">|</span>
             {lines}
             <span class="text-add">{"+".repeat(Math.min(lines, 40))}</span>
@@ -98,6 +100,11 @@ const short = change_id.substring(0, 8);
 </details>
 
 <style>
+    .scroll {
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
     summary:hover .message,
     details[open] .message {
         color: var(--color-bright);
